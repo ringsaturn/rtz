@@ -101,10 +101,10 @@ pub struct OsmAdmin {
 }
 
 #[cfg(feature = "self-contained")]
-impl Decode for OsmAdmin {
+impl Decode<()> for OsmAdmin {
     fn decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: Decoder,
+        D: Decoder<Context = ()>,
     {
         let id = usize::decode(decoder)?;
         let name = EncodableString::decode(decoder)?;
@@ -116,13 +116,13 @@ impl Decode for OsmAdmin {
 }
 
 #[cfg(feature = "self-contained")]
-impl<'de> BorrowDecode<'de> for OsmAdmin
+impl<'de> BorrowDecode<'de, ()> for OsmAdmin
 where
     'de: 'static,
 {
     fn borrow_decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: BorrowDecoder<'de>,
+        D: BorrowDecoder<'de, Context = ()>,
     {
         let id = usize::decode(decoder)?;
         let name = EncodableString::borrow_decode(decoder)?;

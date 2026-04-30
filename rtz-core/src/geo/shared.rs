@@ -126,10 +126,10 @@ impl Encode for EncodableString {
 }
 
 #[cfg(feature = "self-contained")]
-impl Decode for EncodableString {
+impl Decode<()> for EncodableString {
     fn decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: Decoder,
+        D: Decoder<Context = ()>,
     {
         let data = Vec::decode(decoder)?;
 
@@ -139,10 +139,10 @@ impl Decode for EncodableString {
 }
 
 #[cfg(feature = "self-contained")]
-impl<'de> BorrowDecode<'de> for EncodableString {
+impl<'de> BorrowDecode<'de, ()> for EncodableString {
     fn borrow_decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: BorrowDecoder<'de>,
+        D: BorrowDecoder<'de, Context = ()>,
     {
         let length = usize::decode(decoder)?;
         let slice = decoder.borrow_reader().take_bytes(length * std::mem::size_of::<u8>())?;
@@ -205,10 +205,10 @@ impl Encode for EncodableOptionString {
 }
 
 #[cfg(feature = "self-contained")]
-impl Decode for EncodableOptionString {
+impl Decode<()> for EncodableOptionString {
     fn decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: Decoder,
+        D: Decoder<Context = ()>,
     {
         let variant = usize::decode(decoder)?;
 
@@ -227,10 +227,10 @@ impl Decode for EncodableOptionString {
 }
 
 #[cfg(feature = "self-contained")]
-impl<'de> BorrowDecode<'de> for EncodableOptionString {
+impl<'de> BorrowDecode<'de, ()> for EncodableOptionString {
     fn borrow_decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: BorrowDecoder<'de>,
+        D: BorrowDecoder<'de, Context = ()>,
     {
         let variant = usize::decode(decoder)?;
 
@@ -418,7 +418,7 @@ where
 #[cfg(feature = "self-contained")]
 fn generate_lookup_bincode<T>(bincode_input: impl AsRef<Path>, bincode_destination: impl AsRef<Path>)
 where
-    T: HasGeometry + Decode + Send + Sync + 'static,
+    T: HasGeometry + Decode<()> + Send + Sync + 'static,
 {
     let data = std::fs::read(bincode_input).unwrap();
     let (timezones, _len): (ConcreteVec<T>, usize) = bincode::decode_from_slice(&data, get_global_bincode_config()).unwrap();
@@ -472,7 +472,7 @@ pub fn get_geojson_feature_from_string(geojson_input: &str) -> Feature {
 #[cfg(feature = "self-contained")]
 pub fn generate_bincodes<T>(geojson_features: FeatureCollection, timezone_bincode_destination: impl AsRef<Path>, lookup_bincode_destination: impl AsRef<Path>)
 where
-    T: HasGeometry + Encode + From<IdFeaturePair> + Decode + Send + Sync + 'static,
+    T: HasGeometry + Encode + From<IdFeaturePair> + Decode<()> + Send + Sync + 'static,
 {
     generate_item_bincode::<T>(geojson_features, timezone_bincode_destination.as_ref());
     generate_lookup_bincode::<T>(timezone_bincode_destination, lookup_bincode_destination);
@@ -648,10 +648,10 @@ where
 }
 
 #[cfg(feature = "self-contained")]
-impl Decode for EncodableGeometry {
+impl Decode<()> for EncodableGeometry {
     fn decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: Decoder,
+        D: Decoder<Context = ()>,
     {
         let variant = usize::decode(decoder)?;
 
@@ -682,10 +682,10 @@ impl Decode for EncodableGeometry {
 }
 
 #[cfg(feature = "self-contained")]
-impl<'de> BorrowDecode<'de> for EncodableGeometry {
+impl<'de> BorrowDecode<'de, ()> for EncodableGeometry {
     fn borrow_decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: BorrowDecoder<'de>,
+        D: BorrowDecoder<'de, Context = ()>,
     {
         let variant = usize::decode(decoder)?;
 
@@ -752,10 +752,10 @@ impl Encode for EncodableIds {
 }
 
 #[cfg(feature = "self-contained")]
-impl Decode for EncodableIds {
+impl Decode<()> for EncodableIds {
     fn decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: Decoder,
+        D: Decoder<Context = ()>,
     {
         let len = usize::decode(decoder)?;
 
@@ -772,10 +772,10 @@ impl Decode for EncodableIds {
 }
 
 #[cfg(feature = "self-contained")]
-impl<'de> BorrowDecode<'de> for EncodableIds {
+impl<'de> BorrowDecode<'de, ()> for EncodableIds {
     fn borrow_decode<D>(decoder: &mut D) -> Result<Self, DecodeError>
     where
-        D: BorrowDecoder<'de>,
+        D: BorrowDecoder<'de, Context = ()>,
     {
         let len = usize::decode(decoder)?;
         let slice = decoder.borrow_reader().take_bytes(len * std::mem::size_of::<Id>())?;
