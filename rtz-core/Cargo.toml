@@ -34,7 +34,7 @@ anyhow = { version = "1.0.72", features = ["backtrace"] }
 rayon = "1.7.0"
 
 geojson = "0.24.1"
-geo = "0.28.0"
+geo = "0.32"
 
 chashmap = "2.2.2"
 

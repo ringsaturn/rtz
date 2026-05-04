@@ -51,7 +51,7 @@ rtz-core = { path = "../rtz-core", version = "0.1.4"}
 anyhow = { version = "1.0.72", features = ["backtrace"] }
 rayon = "1.7.0"
 geojson = "0.24.1"
-geo = "0.29.3"
+geo = "0.32"
 chashmap = "2.2.2"
 
 rand = "0.9.0"

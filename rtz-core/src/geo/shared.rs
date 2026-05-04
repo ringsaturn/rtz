@@ -356,19 +356,19 @@ pub fn simplify_geometry(geometry: Geometry<Float>, simplification_epsilon: Floa
     #[cfg(not(feature = "unsimplified"))]
     let geometry = match geometry {
         Geometry::Polygon(polygon) => {
-            let simplified = polygon.simplify_vw(&simplification_epsilon);
+            let simplified = polygon.simplify_vw(simplification_epsilon);
             Geometry::Polygon(simplified)
         }
         Geometry::MultiPolygon(multi_polygon) => {
-            let simplified = multi_polygon.simplify_vw(&simplification_epsilon);
+            let simplified = multi_polygon.simplify_vw(simplification_epsilon);
             Geometry::MultiPolygon(simplified)
         }
         Geometry::LineString(line_string) => {
-            let simplified = line_string.simplify_vw(&simplification_epsilon);
+            let simplified = line_string.simplify_vw(simplification_epsilon);
             Geometry::LineString(simplified)
         }
         Geometry::MultiLineString(multi_line_string) => {
-            let simplified = multi_line_string.simplify_vw(&simplification_epsilon);
+            let simplified = multi_line_string.simplify_vw(simplification_epsilon);
             Geometry::MultiLineString(simplified)
         }
         g => g,
